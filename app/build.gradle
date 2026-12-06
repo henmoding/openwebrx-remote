@@ -1,0 +1,62 @@
+plugins {
+    id "com.android.application"
+}
+
+def releaseSigningDirectory = new File(System.getProperty("user.home"), ".openwebrx-release")
+def releaseSigningPropertiesFile = new File(releaseSigningDirectory, "signing.properties")
+def releaseSigningProperties = new Properties()
+if (releaseSigningPropertiesFile.isFile()) {
+    releaseSigningPropertiesFile.withInputStream { releaseSigningProperties.load(it) }
+}
+
+android {
+    namespace "de.openwebrx.qiwiq"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "de.openwebrx.qiwiq"
+        minSdk 23
+        targetSdk 35
+        versionCode 10
+        versionName "1.9"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    signingConfigs {
+        if (releaseSigningPropertiesFile.isFile()) {
+            release {
+                storeFile new File(releaseSigningDirectory, "openwebrx-release.jks")
+                storePassword releaseSigningProperties["storePassword"]
+                keyAlias releaseSigningProperties["keyAlias"]
+                keyPassword releaseSigningProperties["keyPassword"]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (releaseSigningPropertiesFile.isFile()) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+        }
+    }
+}
+
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    doFirst {
+        File keystore = new File(releaseSigningDirectory, "openwebrx-release.jks")
+        if (!releaseSigningPropertiesFile.isFile() || !keystore.isFile()) {
+            throw new GradleException(
+                    "Release signing key is missing from ${releaseSigningDirectory}.")
+        }
+    }
+}
+
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+}
