@@ -1,0 +1,48 @@
+OpenWebRX Remote Non-Commercial Reuse License 1.0
+Copyright (c) 2026 OpenWebRX Remote contributors
+
+This license applies to the source code, documentation, original artwork, and
+release binaries in this repository, including releases 1.9 and 1.10, to the
+extent the contributors have the right to license them. Third-party software,
+services, names, and marks remain subject to their own terms.
+
+1. Permissions
+
+You may download, install, run, and make private modifications to this
+software for personal, non-commercial use.
+
+You may use limited portions of the source code in a separate,
+non-commercial project if you:
+
+- credit the OpenWebRX Remote contributors;
+- include this license with the reused code; and
+- identify the portions you changed.
+
+You may study the software and create an independent work inspired by its
+ideas, provided you do not reproduce the software or a substantial part of its
+source code, artwork, or other original expression.
+
+2. Restrictions
+
+You may not:
+
+- sell, rent, sublicense for a fee, or otherwise monetize this software or
+  copies of it;
+- use this software or portions of its source code for commercial purposes;
+- publish, distribute, or make available a complete or substantially similar
+  copy of the software, whether for payment or for free; or
+- use the project name, logo, or other marks to imply endorsement.
+
+3. Termination
+
+These permissions end automatically if you violate this license. If they end,
+you must stop using and sharing the affected copies.
+
+4. Disclaimer
+
+This software is provided "AS IS", without warranties or conditions of any
+kind, to the extent permitted by law. The contributors are not liable for
+damages arising from its use, to the extent permitted by law.
+
+This is a custom source-available license, not an OSI-approved Open Source
+license. It does not grant rights to third-party components or services.
