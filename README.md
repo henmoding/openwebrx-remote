@@ -2,7 +2,7 @@
 
 This Android app connects to existing OpenWebRX and OpenWebRX+ receivers. It keeps a short list of recent receiver addresses and opens the receiver's own web interface in an embedded browser, so tuning, waterfall, audio, authentication, and server-side behavior continue to use the receiver's supported interface.
 
-The minimum supported Android version is Android 6.0 (API 23). Android 6-8 devices also need a WebView capable of loading the current Receiverbook and Google Maps pages.
+The minimum supported Android version is Android 5.0 (API 21). Older Android versions may not support the current Receiverbook and Google Maps pages; devices also need an up-to-date system WebView.
 
 
 The Receiverbook button opens its live OpenWebRX-filtered directory. Its map/list toggle keeps the OpenWebRX filter active in both views. On the map, choose the device's approximate current location or a country to center the view; country selection fits the country's OpenStreetMap bounds in view, and all receivers remain available. Selecting a receiver opens it in the app and adds it to the recent list.
